@@ -1,0 +1,80 @@
+[
+  {
+    "priority_rank": 1,
+    "ward_id": "W6",
+    "ward_name": "Bommanahalli",
+    "forecast_pm25_24h": 37.4,
+    "aqi_category": "Satisfactory",
+    "dominant_source": "biomass",
+    "confidence": 0.869,
+    "population_exposed": 176000,
+    "prior_violations_90d": 1,
+    "priority_score": 0.785,
+    "recommended_action": "Night patrol for waste/biomass burning; coordinate with solid waste management dept."
+  },
+  {
+    "priority_rank": 2,
+    "ward_id": "W1",
+    "ward_name": "Whitefield",
+    "forecast_pm25_24h": 29.3,
+    "aqi_category": "Good",
+    "dominant_source": "biomass",
+    "confidence": 0.863,
+    "population_exposed": 185000,
+    "prior_violations_90d": 4,
+    "priority_score": 0.696,
+    "recommended_action": "Night patrol for waste/biomass burning; coordinate with solid waste management dept."
+  },
+  {
+    "priority_rank": 3,
+    "ward_id": "W3",
+    "ward_name": "Electronic City",
+    "forecast_pm25_24h": 28.4,
+    "aqi_category": "Good",
+    "dominant_source": "traffic",
+    "confidence": 0.575,
+    "population_exposed": 210000,
+    "prior_violations_90d": 1,
+    "priority_score": 0.558,
+    "recommended_action": "Deploy traffic police + PUC checks at key junctions during peak hours"
+  },
+  {
+    "priority_rank": 4,
+    "ward_id": "W2",
+    "ward_name": "Peenya Industrial",
+    "forecast_pm25_24h": 30.8,
+    "aqi_category": "Satisfactory",
+    "dominant_source": "biomass",
+    "confidence": 0.519,
+    "population_exposed": 142000,
+    "prior_violations_90d": 3,
+    "priority_score": 0.535,
+    "recommended_action": "Night patrol for waste/biomass burning; coordinate with solid waste management dept."
+  },
+  {
+    "priority_rank": 5,
+    "ward_id": "W4",
+    "ward_name": "Yelahanka",
+    "forecast_pm25_24h": 26.3,
+    "aqi_category": "Good",
+    "dominant_source": "traffic",
+    "confidence": 0.58,
+    "population_exposed": 165000,
+    "prior_violations_90d": 3,
+    "priority_score": 0.476,
+    "recommended_action": "Deploy traffic police + PUC checks at key junctions during peak hours"
+  },
+  {
+    "priority_rank": 6,
+    "ward_id": "W5",
+    "ward_name": "Jayanagar",
+    "forecast_pm25_24h": 22.7,
+    "aqi_category": "Good",
+    "dominant_source": "biomass",
+    "confidence": 0.575,
+    "population_exposed": 98000,
+    "prior_violations_90d": 4,
+    "priority_score": 0.265,
+    "recommended_action": "Night patrol for waste/biomass burning; coordinate with solid waste management dept."
+  }
+]

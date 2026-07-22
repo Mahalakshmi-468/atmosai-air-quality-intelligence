@@ -1,0 +1,16 @@
+{
+  "mae_per_source_vs_ground_truth": {
+    "traffic": 0.1385,
+    "construction": 0.034,
+    "industrial": 0.041,
+    "biomass": 0.0793
+  },
+  "overall_mae": 0.0732,
+  "attribution_confidence_by_source": {
+    "traffic": 0.723,
+    "construction": 0.932,
+    "industrial": 0.918,
+    "biomass": 0.841
+  },
+  "n_test": 1296
+}

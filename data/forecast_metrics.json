@@ -1,0 +1,8 @@
+{
+  "horizon_hours": 24,
+  "rmse_model": 8.73,
+  "rmse_persistence_baseline": 13.13,
+  "improvement_pct_vs_baseline": 33.5,
+  "n_train": 4842,
+  "n_test": 1206
+}

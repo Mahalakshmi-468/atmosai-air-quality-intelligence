@@ -1,0 +1,62 @@
+[
+  {
+    "ward_id": "W6",
+    "ward_name": "Bommanahalli",
+    "aqi_category": "Satisfactory",
+    "messages": {
+      "English": "Air quality is satisfactory. Sensitive individuals may notice minor discomfort during prolonged outdoor exertion.",
+      "Tamil": "காற்றின் தரம் திருப்திகரமாக உள்ளது. நீண்ட நேரம் வெளியில் உழைப்பவர்கள் சிறிது சிரமத்தை உணரலாம்.",
+      "Kannada": "ಗಾಳಿಯ ಗುಣಮಟ್ಟ ತೃಪ್ತಿಕರವಾಗಿದೆ. ದೀರ್ಘಕಾಲ ಹೊರಾಂಗಣ ಶ್ರಮ ಮಾಡುವವರು ಸ್ವಲ್ಪ ಅಸ್ವಸ್ಥತೆ ಅನುಭವಿಸಬಹುದು."
+    }
+  },
+  {
+    "ward_id": "W1",
+    "ward_name": "Whitefield",
+    "aqi_category": "Good",
+    "messages": {
+      "English": "Air quality is good today. Enjoy normal outdoor activity.",
+      "Tamil": "இன்று காற்றின் தரம் நல்லதாக உள்ளது. வெளியில் இயல்பாக செயல்படலாம்.",
+      "Kannada": "ಇಂದು ಗಾಳಿಯ ಗುಣಮಟ್ಟ ಉತ್ತಮವಾಗಿದೆ. ಸಾಮಾನ್ಯ ಹೊರಾಂಗಣ ಚಟುವಟಿಕೆಯನ್ನು ಆನಂದಿಸಿ."
+    }
+  },
+  {
+    "ward_id": "W3",
+    "ward_name": "Electronic City",
+    "aqi_category": "Good",
+    "messages": {
+      "English": "Air quality is good today. Enjoy normal outdoor activity.",
+      "Tamil": "இன்று காற்றின் தரம் நல்லதாக உள்ளது. வெளியில் இயல்பாக செயல்படலாம்.",
+      "Kannada": "ಇಂದು ಗಾಳಿಯ ಗುಣಮಟ್ಟ ಉತ್ತಮವಾಗಿದೆ. ಸಾಮಾನ್ಯ ಹೊರಾಂಗಣ ಚಟುವಟಿಕೆಯನ್ನು ಆನಂದಿಸಿ."
+    }
+  },
+  {
+    "ward_id": "W2",
+    "ward_name": "Peenya Industrial",
+    "aqi_category": "Satisfactory",
+    "messages": {
+      "English": "Air quality is satisfactory. Sensitive individuals may notice minor discomfort during prolonged outdoor exertion.",
+      "Tamil": "காற்றின் தரம் திருப்திகரமாக உள்ளது. நீண்ட நேரம் வெளியில் உழைப்பவர்கள் சிறிது சிரமத்தை உணரலாம்.",
+      "Kannada": "ಗಾಳಿಯ ಗುಣಮಟ್ಟ ತೃಪ್ತಿಕರವಾಗಿದೆ. ದೀರ್ಘಕಾಲ ಹೊರಾಂಗಣ ಶ್ರಮ ಮಾಡುವವರು ಸ್ವಲ್ಪ ಅಸ್ವಸ್ಥತೆ ಅನುಭವಿಸಬಹುದು."
+    }
+  },
+  {
+    "ward_id": "W4",
+    "ward_name": "Yelahanka",
+    "aqi_category": "Good",
+    "messages": {
+      "English": "Air quality is good today. Enjoy normal outdoor activity.",
+      "Tamil": "இன்று காற்றின் தரம் நல்லதாக உள்ளது. வெளியில் இயல்பாக செயல்படலாம்.",
+      "Kannada": "ಇಂದು ಗಾಳಿಯ ಗುಣಮಟ್ಟ ಉತ್ತಮವಾಗಿದೆ. ಸಾಮಾನ್ಯ ಹೊರಾಂಗಣ ಚಟುವಟಿಕೆಯನ್ನು ಆನಂದಿಸಿ."
+    }
+  },
+  {
+    "ward_id": "W5",
+    "ward_name": "Jayanagar",
+    "aqi_category": "Good",
+    "messages": {
+      "English": "Air quality is good today. Enjoy normal outdoor activity.",
+      "Tamil": "இன்று காற்றின் தரம் நல்லதாக உள்ளது. வெளியில் இயல்பாக செயல்படலாம்.",
+      "Kannada": "ಇಂದು ಗಾಳಿಯ ಗುಣಮಟ್ಟ ಉತ್ತಮವಾಗಿದೆ. ಸಾಮಾನ್ಯ ಹೊರಾಂಗಣ ಚಟುವಟಿಕೆಯನ್ನು ಆನಂದಿಸಿ."
+    }
+  }
+]

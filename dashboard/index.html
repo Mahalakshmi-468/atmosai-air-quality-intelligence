@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AtmosAI — Urban Air Quality Command Center</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg: #0A1018;
+    --panel: #10192A;
+    --panel-border: #1E2C42;
+    --text: #E7EDF5;
+    --muted: #7C8AA0;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --good: #4CAF50;
+    --satisfactory: #A8CE5A;
+    --moderate: #FFC107;
+    --poor: #FF8F00;
+    --very-poor: #E53935;
+    --severe: #8E24AA;
+    --accent: #4FD1C5;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background: radial-gradient(ellipse at top, #0F1928 0%, #0A1018 55%, #060A10 100%);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height:100vh;
+    padding: 28px 32px 60px;
+  }
+  header{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom:18px; margin-bottom:26px; flex-wrap:wrap; gap:16px;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand .mark{
+    width:40px;height:40px;border-radius:10px;
+    background: conic-gradient(from 220deg, var(--good), var(--moderate), var(--very-poor), var(--severe), var(--good));
+    box-shadow: 0 0 22px rgba(79,209,197,0.35);
+  }
+  .brand h1{font-size:22px; letter-spacing:0.3px; font-weight:700;}
+  .brand .tag{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:1.5px; text-transform:uppercase;}
+  .live{
+    display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; color:var(--muted);
+  }
+  .live .dot{width:8px;height:8px;border-radius:50%; background:var(--good); box-shadow:0 0 8px var(--good); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+  .grid{display:grid; grid-template-columns: 1.15fr 0.85fr; gap:20px; margin-bottom:20px;}
+  @media (max-width: 980px){ .grid{grid-template-columns:1fr;} }
+
+  .panel{
+    background: linear-gradient(180deg, var(--panel), #0D1524);
+    border:1px solid var(--panel-border); border-radius:14px; padding:20px 22px;
+  }
+  .panel h2{
+    font-size:12px; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted);
+    font-family:var(--mono); font-weight:600; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .panel h2 span.badge{
+    background:rgba(79,209,197,0.12); color:var(--accent); padding:3px 8px; border-radius:6px; font-size:10px;
+  }
+
+  #map{height:420px; border-radius:10px; overflow:hidden; border:1px solid var(--panel-border);}
+
+  .metric-row{display:flex; gap:14px; margin-top:14px;}
+  .metric{flex:1; background:#0B1424; border:1px solid var(--panel-border); border-radius:10px; padding:14px 16px;}
+  .metric .val{font-family:var(--mono); font-size:24px; font-weight:600;}
+  .metric .lab{font-size:11px; color:var(--muted); margin-top:4px;}
+  .metric.good .val{color:var(--good);}
+  .metric.accent .val{color:var(--accent);}
+
+  .ward-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:12px;}
+  .ward-card{
+    border-radius:10px; padding:14px; border:1px solid var(--panel-border);
+    background: #0B1424; position:relative; overflow:hidden; cursor:pointer; transition:transform .15s ease;
+  }
+  .ward-card:hover{transform:translateY(-2px);}
+  .ward-card .stripe{position:absolute; left:0; top:0; bottom:0; width:5px;}
+  .ward-card .name{font-weight:600; font-size:13.5px; margin-bottom:6px;}
+  .ward-card .cat{font-family:var(--mono); font-size:11px; margin-bottom:8px;}
+  .ward-card .pm{font-family:var(--mono); font-size:20px; font-weight:600;}
+  .ward-card .src{font-size:10.5px; color:var(--muted); margin-top:6px;}
+
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th{text-align:left; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--panel-border);}
+  td{padding:10px 10px; border-bottom:1px solid #131E30; vertical-align:top;}
+  tr:hover td{background:#0B1424;}
+  .rank{font-family:var(--mono); color:var(--accent); font-weight:600;}
+  .chip{display:inline-block; padding:2px 8px; border-radius:20px; font-size:10.5px; font-family:var(--mono);}
+
+  .lang-toggle{display:flex; gap:6px;}
+  .lang-toggle button{
+    background:#0B1424; border:1px solid var(--panel-border); color:var(--muted);
+    padding:4px 10px; border-radius:6px; font-family:var(--mono); font-size:11px; cursor:pointer;
+  }
+  .lang-toggle button.active{background:var(--accent); color:#04201E; border-color:var(--accent); font-weight:600;}
+  .advisory-card{
+    border:1px solid var(--panel-border); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:#0B1424;
+  }
+  .advisory-card .ward{font-weight:600; font-size:13px; margin-bottom:4px;}
+  .advisory-card .msg{font-size:13px; color:#C7D2E0; line-height:1.5;}
+
+  footer{margin-top:30px; text-align:center; color:var(--muted); font-family:var(--mono); font-size:11px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark"></div>
+    <div>
+      <h1>AtmosAI</h1>
+      <div class="tag">Urban Air Quality Command Center · Bengaluru Pilot</div>
+    </div>
+  </div>
+  <div class="live"><span class="dot"></span> LIVE PIPELINE · Prototype build · Synthetic ingestion feed</div>
+</header>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Ward Forecast Map <span class="badge">24H HYPERLOCAL</span></h2>
+    <div id="map"></div>
+    <div class="metric-row">
+      <div class="metric accent"><div class="val" id="m-rmse-model">--</div><div class="lab">Model RMSE (µg/m³)</div></div>
+      <div class="metric"><div class="val" id="m-rmse-base">--</div><div class="lab">Persistence Baseline RMSE</div></div>
+      <div class="metric good"><div class="val" id="m-improve">--</div><div class="lab">Improvement vs. Baseline</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Source Attribution <span class="badge">CONFIDENCE-SCORED</span></h2>
+    <canvas id="attributionChart" height="180"></canvas>
+    <div style="margin-top:14px; font-size:11px; color:var(--muted); font-family:var(--mono);">
+      Attribution model mean absolute error vs. ground-truth source contribution: <span id="m-mae" style="color:var(--accent);">--</span>
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="margin-bottom:20px;">
+  <h2>Ward Status Grid <span class="badge">6 WARDS</span></h2>
+  <div class="ward-grid" id="wardGrid"></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Enforcement Worklist <span class="badge">PRIORITY-RANKED</span></h2>
+    <table>
+      <thead><tr><th>#</th><th>Ward</th><th>AQI</th><th>Source</th><th>Conf.</th><th>Recommended Action</th></tr></thead>
+      <tbody id="enforcementBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Citizen Advisories <span class="badge" id="advCount">--</span></h2>
+    <div class="lang-toggle" id="langToggle" style="margin-bottom:14px;">
+      <button data-lang="English" class="active">English</button>
+      <button data-lang="Tamil">தமிழ்</button>
+      <button data-lang="Kannada">ಕನ್ನಡ</button>
+    </div>
+    <div id="advisoryList"></div>
+  </div>
+</div>
+
+<footer>AtmosAI Prototype — Team mahamariyappan09 — Data: synthetic CAAQMS-style feed (see README for production data-source swap)</footer>
+
+<script src="data.js"></script>
+<script>
+const D = window.ATMOSAI_DATA;
+const CATEGORY_COLOR = {
+  "Good": getVar('--good'), "Satisfactory": getVar('--satisfactory'), "Moderate": getVar('--moderate'),
+  "Poor": getVar('--poor'), "Very Poor": getVar('--very-poor'), "Severe": getVar('--severe')
+};
+function getVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+// ---- Metrics ----
+document.getElementById('m-rmse-model').textContent = D.forecast_metrics.rmse_model;
+document.getElementById('m-rmse-base').textContent = D.forecast_metrics.rmse_persistence_baseline;
+document.getElementById('m-improve').textContent = D.forecast_metrics.improvement_pct_vs_baseline + '%';
+document.getElementById('m-mae').textContent = D.attribution_metrics.overall_mae;
+
+// ---- Map ----
+const map = L.map('map', {zoomControl:true, attributionControl:false}).setView([12.95, 77.62], 11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom:18}).addTo(map);
+
+const worklistByWard = Object.fromEntries(D.enforcement_worklist.map(w => [w.ward_id, w]));
+D.latest_forecast.forEach(w => {
+  const info = worklistByWard[w.ward_id];
+  const color = CATEGORY_COLOR[info.aqi_category] || '#4FD1C5';
+  const marker = L.circleMarker([w.lat, w.lon], {
+    radius: 10 + (w.forecast_pm25_24h/8), color: color, weight:2, fillColor: color, fillOpacity:0.45
+  }).addTo(map);
+  marker.bindPopup(`<b>${w.ward_name}</b><br/>Forecast 24h PM2.5: ${w.forecast_pm25_24h} µg/m³<br/>Category: ${info.aqi_category}<br/>Dominant source: ${info.dominant_source} (${(info.confidence*100).toFixed(0)}% conf.)`);
+});
+
+// ---- Attribution donut (city-wide average) ----
+const sources = ["traffic","construction","industrial","biomass"];
+const avgAttribution = sources.map(s => {
+  const vals = D.latest_attribution.map(w => w.attribution[s]);
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+});
+new Chart(document.getElementById('attributionChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ["Vehicular / Traffic","Construction Dust","Industrial","Biomass / Waste Burning"],
+    datasets: [{ data: avgAttribution, backgroundColor: ['#4FD1C5','#FFC107','#E53935','#8E24AA'], borderWidth:0 }]
+  },
+  options: {
+    plugins: { legend: { position:'bottom', labels:{ color:'#C7D2E0', font:{ family:'Inter', size:11 } } } },
+    cutout: '62%'
+  }
+});
+
+// ---- Ward status grid ----
+const wardGrid = document.getElementById('wardGrid');
+D.enforcement_worklist.slice().sort((a,b)=>a.ward_name.localeCompare(b.ward_name)).forEach(w => {
+  const color = CATEGORY_COLOR[w.aqi_category] || '#4FD1C5';
+  const card = document.createElement('div');
+  card.className = 'ward-card';
+  card.innerHTML = `
+    <div class="stripe" style="background:${color}"></div>
+    <div class="name">${w.ward_name}</div>
+    <div class="cat" style="color:${color}">${w.aqi_category.toUpperCase()}</div>
+    <div class="pm">${w.forecast_pm25_24h} <span style="font-size:11px;color:var(--muted);">µg/m³</span></div>
+    <div class="src">Dominant: ${w.dominant_source} · ${(w.confidence*100).toFixed(0)}% conf.</div>
+  `;
+  wardGrid.appendChild(card);
+});
+
+// ---- Enforcement table ----
+const tbody = document.getElementById('enforcementBody');
+D.enforcement_worklist.forEach(w => {
+  const color = CATEGORY_COLOR[w.aqi_category] || '#4FD1C5';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="rank">#${w.priority_rank}</td>
+    <td><b>${w.ward_name}</b><br/><span style="color:var(--muted);font-size:11px;">Pop. exposed: ${w.population_exposed.toLocaleString()}</span></td>
+    <td><span class="chip" style="background:${color}22; color:${color};">${w.aqi_category}</span></td>
+    <td style="text-transform:capitalize;">${w.dominant_source}</td>
+    <td>${(w.confidence*100).toFixed(0)}%</td>
+    <td style="color:#C7D2E0;">${w.recommended_action}</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// ---- Citizen advisories ----
+document.getElementById('advCount').textContent = D.citizen_advisories.length + ' WARDS';
+let currentLang = 'English';
+function renderAdvisories(){
+  const list = document.getElementById('advisoryList');
+  list.innerHTML = '';
+  D.citizen_advisories.forEach(a => {
+    const color = CATEGORY_COLOR[a.aqi_category] || '#4FD1C5';
+    const card = document.createElement('div');
+    card.className = 'advisory-card';
+    card.style.borderLeft = `3px solid ${color}`;
+    card.innerHTML = `<div class="ward">${a.ward_name} — <span style="color:${color};">${a.aqi_category}</span></div><div class="msg">${a.messages[currentLang]}</div>`;
+    list.appendChild(card);
+  });
+}
+document.querySelectorAll('#langToggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#langToggle button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLang = btn.dataset.lang;
+    renderAdvisories();
+  });
+});
+renderAdvisories();
+</script>
+</body>
+</html>

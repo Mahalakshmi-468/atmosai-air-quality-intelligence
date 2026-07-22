@@ -1,0 +1,74 @@
+[
+  {
+    "ward_id": "W3",
+    "ward_name": "Electronic City",
+    "attribution": {
+      "traffic": 0.575,
+      "construction": 0.0,
+      "industrial": 0.0,
+      "biomass": 0.425
+    },
+    "dominant_source": "traffic",
+    "confidence": 0.575
+  },
+  {
+    "ward_id": "W4",
+    "ward_name": "Yelahanka",
+    "attribution": {
+      "traffic": 0.58,
+      "construction": 0.0,
+      "industrial": 0.0,
+      "biomass": 0.42
+    },
+    "dominant_source": "traffic",
+    "confidence": 0.58
+  },
+  {
+    "ward_id": "W2",
+    "ward_name": "Peenya Industrial",
+    "attribution": {
+      "traffic": 0.481,
+      "construction": 0.0,
+      "industrial": 0.0,
+      "biomass": 0.519
+    },
+    "dominant_source": "biomass",
+    "confidence": 0.519
+  },
+  {
+    "ward_id": "W1",
+    "ward_name": "Whitefield",
+    "attribution": {
+      "traffic": 0.137,
+      "construction": 0.0,
+      "industrial": 0.0,
+      "biomass": 0.863
+    },
+    "dominant_source": "biomass",
+    "confidence": 0.863
+  },
+  {
+    "ward_id": "W5",
+    "ward_name": "Jayanagar",
+    "attribution": {
+      "traffic": 0.425,
+      "construction": 0.0,
+      "industrial": 0.0,
+      "biomass": 0.575
+    },
+    "dominant_source": "biomass",
+    "confidence": 0.575
+  },
+  {
+    "ward_id": "W6",
+    "ward_name": "Bommanahalli",
+    "attribution": {
+      "traffic": 0.131,
+      "construction": 0.0,
+      "industrial": 0.0,
+      "biomass": 0.869
+    },
+    "dominant_source": "biomass",
+    "confidence": 0.869
+  }
+]

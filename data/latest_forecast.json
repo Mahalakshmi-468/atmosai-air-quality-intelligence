@@ -1,0 +1,56 @@
+[
+  {
+    "ward_id": "W5",
+    "ward_name": "Jayanagar",
+    "lat": 12.9308,
+    "lon": 77.5838,
+    "current_pm25": 26.0,
+    "forecast_pm25_24h": 22.7,
+    "population": 98000
+  },
+  {
+    "ward_id": "W3",
+    "ward_name": "Electronic City",
+    "lat": 12.8452,
+    "lon": 77.6602,
+    "current_pm25": 34.1,
+    "forecast_pm25_24h": 28.4,
+    "population": 210000
+  },
+  {
+    "ward_id": "W4",
+    "ward_name": "Yelahanka",
+    "lat": 13.1007,
+    "lon": 77.5963,
+    "current_pm25": 33.3,
+    "forecast_pm25_24h": 26.3,
+    "population": 165000
+  },
+  {
+    "ward_id": "W2",
+    "ward_name": "Peenya Industrial",
+    "lat": 13.028,
+    "lon": 77.52,
+    "current_pm25": 19.7,
+    "forecast_pm25_24h": 30.8,
+    "population": 142000
+  },
+  {
+    "ward_id": "W1",
+    "ward_name": "Whitefield",
+    "lat": 12.9698,
+    "lon": 77.75,
+    "current_pm25": 29.6,
+    "forecast_pm25_24h": 29.3,
+    "population": 185000
+  },
+  {
+    "ward_id": "W6",
+    "ward_name": "Bommanahalli",
+    "lat": 12.9077,
+    "lon": 77.6228,
+    "current_pm25": 39.2,
+    "forecast_pm25_24h": 37.4,
+    "population": 176000
+  }
+]
